@@ -191,21 +191,27 @@ Agent for CRUD operations on Notes and Todo:
 ### Frontend Architecture (`app/ui/`)
 
 #### `state.py` - Global Reactive State
-State management centralizzato con Reflex:
+State management centralizzato con Reflex. I modelli dati (`Job`, `Note`, `Todo`, `SearchResultItem`, `JobSearchResult`) estendono `rx.Base` — **obbligatorio** in Reflex 0.8.x per la serializzazione WebSocket dello stato. La migrazione a `pydantic.BaseModel` è prevista per Reflex 0.9.0.
 
 ```python
+class Job(rx.Base):
+    id: int = 0
+    title: str = ""
+    company: str = ""
+    # ...
+
 class AppState(rx.State):
     # Navigation
     active_page: str = "dashboard"
-    
+
     # Theme
     is_dark_mode: bool = True
-    
+
     # Data collections
     jobs: List[Job] = []
     notes: List[Note] = []
     todos: List[Todo] = []
-    
+
     # Computed properties
     @rx.var
     def filtered_todos(self) -> List[Todo]:
@@ -315,9 +321,10 @@ State updated with results → Response
 ### Development Environment
 ```
 Terminal 1: uvicorn main:app --reload --port 8001
-Terminal 2: reflex run --frontend-port 3000 --backend-port 8000
+Terminal 2: reflex run
 PostgreSQL: localhost:5432/omniscraper
 ```
+Reflex usa le porte di default: frontend 3000, backend WebSocket 8000.
 
 ### Production Considerations
 - **Reverse Proxy**: Nginx per SSL termination e load balancing

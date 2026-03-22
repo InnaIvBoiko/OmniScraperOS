@@ -83,9 +83,9 @@ We are committed to making participation in this project a harassment-free exper
    ```bash
    # Terminal 1 - Backend
    uvicorn main:app --reload --port 8001
-   
-   # Terminal 2 - Frontend  
-   reflex run --frontend-port 3000 --backend-port 8000
+
+   # Terminal 2 - Frontend
+   reflex run
    ```
 
 ## Development Workflow

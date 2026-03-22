@@ -16,7 +16,7 @@ API_BASE = "http://localhost:8001/api"
 
 
 # ---------------------------------------------------------------------------
-# Data models (Reflex BaseModel — serialisable, used in foreach loops)
+# Data models (rx.Base — required by Reflex for state serialisation)
 # ---------------------------------------------------------------------------
 
 

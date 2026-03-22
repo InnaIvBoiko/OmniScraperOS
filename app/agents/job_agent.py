@@ -10,7 +10,7 @@ LangGraph node contract:
 
 from typing import Any, Dict, List, Optional, TypedDict
 
-from serpapi import GoogleSearch
+from serpapi.google_search import GoogleSearch
 
 from app.core.config import get_settings
 from app.core.security import sanitize_search_query

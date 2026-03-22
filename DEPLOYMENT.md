@@ -73,8 +73,8 @@
    # Terminal 1 - FastAPI Backend
    uvicorn main:app --reload --port 8001
 
-   # Terminal 2 - Reflex Frontend
-   reflex run --frontend-port 3000 --backend-port 8000
+   # Terminal 2 - Reflex Frontend (porta 3000 di default)
+   reflex run
    ```
 
 ## Production Deployment
@@ -184,7 +184,7 @@
    EXPOSE 3000
 
    # Start command
-   CMD ["reflex", "run", "--frontend-port", "3000", "--backend-port", "8000"]
+   CMD ["reflex", "run"]
    ```
 
 ### Nginx Reverse Proxy
@@ -292,7 +292,7 @@ sudo crontab -e
    WorkingDirectory=/opt/omniscraper
    Environment=PATH=/opt/omniscraper/.venv/bin
    EnvironmentFile=/opt/omniscraper/.env
-   ExecStart=/opt/omniscraper/.venv/bin/reflex run --frontend-port 3000 --backend-port 8000
+   ExecStart=/opt/omniscraper/.venv/bin/reflex run
    Restart=always
    RestartSec=5
 

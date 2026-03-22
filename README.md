@@ -93,7 +93,7 @@ OmniScraperOS/
 │   │   ├── database.py        # Engine, session, Base
 │   │   └── security.py        # Key masking, sanitisation
 │   └── ui/                    # Reflex frontend
-│       ├── state.py           # Global reactive state + computed vars
+│       ├── state.py           # Global reactive state + computed vars (rx.Base data models)
 │       ├── omniscraper.py     # App entry + root layout
 │       ├── components/
 │       │   ├── sidebar.py     # Apple Dock sidebar + dark/light toggle
@@ -117,7 +117,7 @@ OmniScraperOS/
 │   ├── test_api_todos.py
 │   └── test_agents.py         # Agent + security utils
 ├── main.py                    # FastAPI app entry point
-├── rxconfig.py                # Reflex configuration
+├── rxconfig.py                # Reflex configuration (SitemapPlugin enabled)
 ├── .env.example               # Template — copy to .env
 ├── .gitignore
 ├── requirements.txt
@@ -137,7 +137,7 @@ OmniScraperOS/
 | Video Research | YouTube Data API v3 |
 | Database | PostgreSQL + SQLAlchemy ORM |
 | Validation | Pydantic v2 |
-| Frontend | Reflex 0.8 (Python → React, port 3000) |
+| Frontend | Reflex 0.8.15+ (Python → React, port 3000) |
 | Testing | PyTest + FastAPI TestClient |
 
 ---
@@ -248,7 +248,7 @@ API docs available at:
 ### Frontend (Reflex) — port 3000
 
 ```bash
-reflex run --frontend-port 3000 --backend-port 8000
+reflex run
 ```
 
 The Reflex UI starts on `http://localhost:3000`.
@@ -259,7 +259,7 @@ The Reflex UI starts on `http://localhost:3000`.
 
 ```bash
 nohup uvicorn main:app --reload --port 8001 > api.log 2>&1 &
-nohup reflex run --frontend-port 3000 --backend-port 8000 > reflex.log 2>&1 &
+nohup reflex run > reflex.log 2>&1 &
 ```
 
 ---
