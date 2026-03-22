@@ -109,7 +109,7 @@ def todos_page() -> rx.Component:
             width="100%",
         ),
 
-        # Filter badges — cliccabili, click di nuovo per resettare
+        # Filter badges — clickable, click again to reset
         rx.hstack(
             rx.text("Filter:", font_size="11px", color="var(--text-dim)", font_weight="600"),
             *[_filter_badge(lbl, val, bg, col, abg, ab) for lbl, val, bg, col, abg, ab in _PRIORITIES],
